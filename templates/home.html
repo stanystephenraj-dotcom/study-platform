@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="nav">
+    <div><b>📚 Study Platform</b></div>
+    <div>
+        <a href="/home">Home</a>
+        <a href="/upload">Upload</a>
+        <a href="/login">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h2>Available Study Resources</h2>
+
+{% for r in resources %}
+
+<div class="card">
+    <h3>{{r.title}}</h3>
+    <p><b>Subject:</b> {{r.subject}}</p>
+    <p>{{r.description}}</p>
+
+    <a class="btn" href="/uploads/{{r.filename}}" download>Download</a>
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

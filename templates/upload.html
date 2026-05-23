@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Upload Study Material</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input name="title" placeholder="Title">
+    <input name="subject" placeholder="Subject">
+    <textarea name="description" placeholder="Description"></textarea>
+
+    <input type="file" name="file">
+
+    <button type="submit">Upload</button>
+</form>
+
+<a href="/home">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
