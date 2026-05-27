@@ -5,23 +5,18 @@ import os
 
 app = Flask(__name__)
 
-# DB config
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
-# upload folder
 app.config['UPLOAD_FOLDER'] = 'uploads'
 
 db = SQLAlchemy(app)
 
-# ---------------- DATABASE MODELS ----------------
+# ---------------- MODELS ----------------
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(100), unique=True)
-    password = db.Column(db.String(100))
-    role = db.Column(db.String(20), default='user')
-
+    username = db.Column(db.String(100), unique=True, nullable=False)
+    password = db.Column(db.String(100), nullable=False)
 
 class Resource(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -30,15 +25,12 @@ class Resource(db.Model):
     description = db.Column(db.String(300))
     filename = db.Column(db.String(200))
 
-
 # ---------------- ROUTES ----------------
 
 @app.route('/')
 def index():
     return redirect('/login')
 
-
-# SIGNUP
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
@@ -49,11 +41,8 @@ def signup():
         db.session.add(user)
         db.session.commit()
         return redirect('/login')
-
     return render_template('signup.html')
 
-
-# LOGIN
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -67,20 +56,17 @@ def login():
 
     return render_template('login.html')
 
-
-# HOME PAGE (VIEW FILES)
 @app.route('/home')
 def home():
     resources = Resource.query.all()
     return render_template('home.html', resources=resources)
 
-
-# UPLOAD FILE
 @app.route('/upload', methods=['GET', 'POST'])
 def upload():
     if request.method == 'POST':
         file = request.files['file']
         filename = secure_filename(file.filename)
+
         file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
 
         new_file = Resource(
@@ -97,15 +83,13 @@ def upload():
 
     return render_template('upload.html')
 
-
-# DOWNLOAD FILE
 @app.route('/uploads/<filename>')
 def download(filename):
     return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
-
-# INIT DB
+# CREATE DB
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
+
     app.run(debug=True)
